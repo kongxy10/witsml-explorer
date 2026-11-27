@@ -154,9 +154,8 @@ namespace WitsmlExplorer.Api
             }
             app.UseMiddleware<ExceptionMiddleware>();
             app.UseResponseCompression();
-            app.UseCors(_allowSpecificOrigin);
-
             app.UseRouting();
+            app.UseCors(_allowSpecificOrigin);
             bool oAuth2Enabled = StringHelpers.ToBoolean(Configuration[ConfigConstants.OAuth2Enabled]);
             if (oAuth2Enabled)
             {

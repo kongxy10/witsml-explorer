@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "Src/WitsmlExplorer.AppHost/WitsmlExplorer.AppHost.csproj"
+  }
+}

@@ -39,6 +39,19 @@ Please see our [auth.md](/Docs/AUTH.md).
 Please see [mongoDb](Docker/MongoDb/README.md), [cosmosDb](Scripts/Azure/README.md) or [LiteDb](Contributing.md#using-litedb) readme.
 
 ## Run locally
+For a single orchestrated developer workflow (frontend + API + MongoDB), use .NET Aspire:
+
+```bash
+dotnet run --project Src/WitsmlExplorer.AppHost
+```
+
+This starts the Aspire dashboard and launches:
+- `WitsmlExplorer.Frontend` (Vite dev server)
+- `WitsmlExplorer.Api`
+- MongoDB container
+
+Docker Compose remains available as an alternative local setup.
+
 Please see our [docker setup](/Docker/README.md).
 
 ## Deploy on server
