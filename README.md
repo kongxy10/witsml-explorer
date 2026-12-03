@@ -39,7 +39,7 @@ Please see our [auth.md](/Docs/AUTH.md).
 Please see [mongoDb](Docker/MongoDb/README.md), [cosmosDb](Scripts/Azure/README.md) or [LiteDb](Contributing.md#using-litedb) readme.
 
 ## Run locally
-For a single orchestrated developer workflow (frontend + API + MongoDB), use .NET Aspire:
+For a single orchestrated developer workflow (frontend + API), use .NET Aspire:
 
 ```bash
 dotnet run --project Src/WitsmlExplorer.AppHost
@@ -48,9 +48,10 @@ dotnet run --project Src/WitsmlExplorer.AppHost
 This starts the Aspire dashboard and launches:
 - `WitsmlExplorer.Frontend` (Vite dev server)
 - `WitsmlExplorer.Api`
-- MongoDB container
 
-The repo configures **Podman** as the container runtime (`ASPIRE_CONTAINER_RUNTIME` in `aspire.config.json` and AppHost launch profiles). Use Docker instead by overriding that variable locally if needed.
+By default the AppHost uses **LiteDB** (`WitsmlExplorer:UseMongoDb` is `false` in `Src/WitsmlExplorer.AppHost/appsettings.json`). Set it to `true` (or `WitsmlExplorer__UseMongoDb=true`) to also start a **MongoDB** container and wire `MongoDb__*` for the API.
+
+When using MongoDB, the repo configures **Podman** as the container runtime (`ASPIRE_CONTAINER_RUNTIME` in `aspire.config.json` and AppHost launch profiles). Use Docker instead by overriding that variable locally if needed.
 
 Docker Compose remains available as an alternative local setup.
 
