@@ -1,5 +1,16 @@
 {
+  "$schema": "https://aspire.dev/reference/cli/configuration/schema.json",
   "appHost": {
     "path": "Src/WitsmlExplorer.AppHost/WitsmlExplorer.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.0"
+  },
+  "profiles": {
+    "default": {
+      "environmentVariables": {
+        "ASPIRE_CONTAINER_RUNTIME": "podman"
+      }
+    }
   }
 }

@@ -7,9 +7,10 @@ var mongo = builder.AddMongoDB("mongo")
 var mongoDatabase = mongo.AddDatabase(mongoDbName);
 
 var frontend = builder.AddViteApp("frontend", "../WitsmlExplorer.Frontend")
+    .WithHttpEndpoint(port: 3000)
     .WithYarn(install: false);
 
-var api = builder.AddProject<Projects.WitsmlExplorer_Api>("api")
+var api = builder.AddDotnetProject("api", "../WitsmlExplorer.Api/WitsmlExplorer.Api.csproj")
     .WithReference(mongoDatabase)
     .WithEnvironment("MongoDb__ConnectionString", mongoDatabase.Resource.ConnectionStringExpression)
     .WithEnvironment("MongoDb__Name", mongoDbName)

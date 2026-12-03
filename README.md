@@ -50,6 +50,8 @@ This starts the Aspire dashboard and launches:
 - `WitsmlExplorer.Api`
 - MongoDB container
 
+The repo configures **Podman** as the container runtime (`ASPIRE_CONTAINER_RUNTIME` in `aspire.config.json` and AppHost launch profiles). Use Docker instead by overriding that variable locally if needed.
+
 Docker Compose remains available as an alternative local setup.
 
 Please see our [docker setup](/Docker/README.md).
